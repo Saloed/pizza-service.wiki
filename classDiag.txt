@@ -1,0 +1,27 @@
+[Manager| restaurant; ],
+[Order| id; status;  ],
+[Client| address; ],
+[Promo| id; result; status; ],
+[Pizza| id; name; ],
+[Payment| id; ],
+[Courier| ],
+[Operator| number],
+[User| login; id],
+
+[User]^-[Manager],
+[User]^-[Operator],
+[User]^-[Client],
+[User]^-[Courier],
+
+[Courier]<>0..*->[Order],
+[Manager]<-0..1[Order],
+[Client]++0..*->[Order],
+[Operator]<-0..1[Order],
+[Payment]<-0..1[Order],
+[Order]<>1..*->[Pizza],
+
+[Manager]++0..*->[Promo],
+[Client]<-1..*<>[Promo],
+[Operator]0..*->[Promo],
+
+[Order]0..1->[Promo]
