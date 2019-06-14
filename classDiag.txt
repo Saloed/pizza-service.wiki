@@ -24,7 +24,7 @@
 [Order]0..1->[Promo]
 [Manager]++0..*->[Promo],
 [PromoClient]<-1..*++[Promo],
-[PromoClient]<-0..*[Client],
+[PromoClient]1..1->[Client],
 [Operator]0..*->[PromoClient],
 
 [Order]<>1..*->[Pizza],
